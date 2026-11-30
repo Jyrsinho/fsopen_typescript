@@ -8,26 +8,32 @@ import axios from "axios";
 
 function App() {
     const [entries, setEntries] = useState<DiaryEntry[]>([])
-    const [notification, setNotification] = useState<string | null>('default notification');
+    const [errors, setErrors] = useState<string[]>([]);
 
     useEffect(() => {
-        diaryService.getAll()
-            .then(initialEntries => {
-                setEntries(initialEntries)
-            })
+        const getDiaries = async () => {
+            try {
+                const diaryEntries =  await diaryService.getAll()
+                setEntries(diaryEntries)
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        
+        getDiaries()
     }, [])
 
-    const addEntry = (newDiaryEntry: NewDiaryEntry) => {
+    const addEntry = async (newDiaryEntry: NewDiaryEntry) => {
         try {
-            diaryService.addDiaryEntry(newDiaryEntry)
-                .then((returnedDiaryEntry: DiaryEntry) => {
-                    setEntries(entries.concat(returnedDiaryEntry))
-                });
-        }catch (error) {
+            const addedDiaryEntry = await diaryService.addDiaryEntry(newDiaryEntry)
+            setEntries(entries.concat(addedDiaryEntry))
+        }
+        catch (error) {
             console.error(error)
             if (axios.isAxiosError(error)) {
+                console.log('Oli Axios Error')
                 console.error(error)
-                setNotification(error.message)
+                setErrors(error.response?.data.error)
             }
             console.log(error)
         }
@@ -35,7 +41,7 @@ function App() {
 
     return (
         <div>
-            <Notification notification={notification}/>
+            <Notification errors={errors}/>
             <DiaryForm addDiaryEntry={addEntry}/>
             <DiaryEntries entries={entries}/>
         </div>

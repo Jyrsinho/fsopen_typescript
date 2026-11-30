@@ -1,17 +1,19 @@
+import type {AxiosError} from "axios";
+
 interface NotificationProps {
-    notification: string | null;
+    errors: AxiosError [];
 }
 
-const Notification = ({notification}: NotificationProps) => {
-    if (!notification) {
+const Notification = ({errors}: NotificationProps) => {
+
+    if (errors.length === 0) {
         return null
     }
 
     return (
-        <p style={{
-            background: 'black',
-            color:'red',
-        }}>{notification}</p>
+        <div>
+        {errors.map(((e, index) => <p style={{color: 'red'}} key={`error${index}`} >{e.message}</p> )) }
+            </div>
     )
 }
 

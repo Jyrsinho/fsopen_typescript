@@ -3,22 +3,17 @@ import type {DiaryEntry, NewDiaryEntry} from "../../../backend/src/types.ts";
 
 const baseURL = '/api/diaries'
 
-const getAll = () => {
-    return axios
-        .get<DiaryEntry[]>(baseURL)
-        .then(response => response.data)
+const getAll = async () => {
+    const response = await axios
+        .get<DiaryEntry[]>(baseURL);
+    return response.data;
 }
 
-const addDiaryEntry = (object: NewDiaryEntry) => {
+const addDiaryEntry = async (object: NewDiaryEntry): Promise<DiaryEntry> => {
     console.log('newDiaryEntry', object)
-    try {
-        return axios
-            .post(baseURL, object)
-            .then(response => response.data)
-    }catch (error) {
-        console.log(error)
-        return error
-    }
+    const response = await axios
+        .post<DiaryEntry>(baseURL, object);
+    return response.data;
 }
 
 
