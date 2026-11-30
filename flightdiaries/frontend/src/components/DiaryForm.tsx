@@ -17,8 +17,8 @@ export function DiaryForm({addDiaryEntry}: DiaryFormProps) {
 
     const [comment, setComment] = useState<string>("");
     const [date, setDate] = useState<string>(dateString);
-    const [visibility, setVisibility] = useState<Visibility>(Visibility.Good);
-    const [weather, setWeather] = useState<Weather>(Weather.Sunny)
+    const [selectedVisibility, setSelectedVisibility] = useState<Visibility>(Visibility.Good);
+    const [selectedWeather, setSelectedWeather] = useState<Weather>(Weather.Sunny)
 
 
     const handleSubmit = (e: React.SubmitEvent) => {
@@ -26,12 +26,12 @@ export function DiaryForm({addDiaryEntry}: DiaryFormProps) {
         addDiaryEntry({
             comment,
             date,
-            visibility,
-            weather
+            visibility: selectedVisibility,
+            weather: selectedWeather
         })
 
-        setVisibility(Visibility.Good)
-        setWeather(Weather.Sunny)
+        setSelectedVisibility(Visibility.Good)
+        setSelectedWeather(Weather.Sunny)
         setDate(dateString)
         setComment('')
     }
@@ -48,15 +48,38 @@ export function DiaryForm({addDiaryEntry}: DiaryFormProps) {
             <label>date:
                 <input type={"date"} value={String(date)} onChange={(e) => setDate(e.target.value)}/>
             </label>
-            <label htmlFor={"visibility-select"}>visibility:</label>
-            <input  type={"text"} name="visibility"
-                    value={visibility}
-                    onChange={(e) => setVisibility(e.target.value as Visibility)}/>
-            <label htmlFor="weather-select">weather:</label>
-            <input  name="weather"
-                    id="weather-select"
-                    value={weather}
-                    onChange={(e) => setWeather(e.target.value as Weather)}/>
+            <fieldset>
+                <legend>Select weather:</legend>
+                {Object.entries(Weather).map(([key, value]) => {
+                    return (
+                        <div style={{display: "flex", flexDirection: "row"}} key={key}>
+                            <input type={"radio"}
+                                   id={key}
+                                   name={'weatherRadio'}
+                                   value={selectedWeather}
+                                   checked={value === selectedWeather}
+                                   onChange={() => setSelectedWeather(value)}/>
+                            <label htmlFor={value}>{value}</label>
+                        </div>
+                    )
+                })}
+            </fieldset>
+            <fieldset>
+                <legend>Select Visibility:</legend>
+                {Object.entries(Visibility).map(([key, value]) => {
+                    return (
+                        <div style={{display: "flex", flexDirection: "row"}} key={key}>
+                            <input type={"radio"}
+                                   id={key}
+                                   name={'visibilityRadio'}
+                                   value={selectedVisibility}
+                                   checked={value === selectedVisibility}
+                                   onChange={() => setSelectedVisibility(value)}/>
+                            <label htmlFor={value}>{value}</label>
+                        </div>
+                    )
+                })}
+            </fieldset>
             <button type="submit">submit</button>
         </form>
     )
