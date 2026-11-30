@@ -1,6 +1,6 @@
 import patientData from './../../data/patients.ts';
 import type {NewPatient, NonSensitivePatient, Patient} from "../types.ts";
-import { v4 as uuid } from 'uuid';
+import {v4 as uuid} from 'uuid';
 
 const getNonSensitivePatients = ():NonSensitivePatient[] => {
     return patientData.map( ({id, name, gender, occupation, dateOfBirth}) => ({
@@ -17,11 +17,7 @@ const getAllPatients = ():Patient[] => {
 };
 
 const getPatient = (id: string) => {
-    const patient = patientData.find((patient: Patient): boolean=> patient.id === id );
-    console.log('PatientService - getPatient - Patient -', patient);
-    console.log(patient);
-    console.log(patient);
-    return patient;
+    return patientData.find((patient: Patient): boolean => patient.id === id);
 };
 
 const addPatient = (newPatient: NewPatient): Patient => {

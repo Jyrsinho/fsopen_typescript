@@ -4,11 +4,11 @@ import {DiaryEntries} from "./components/DiaryEntries.tsx";
 import DiaryForm from "./components/DiaryForm.tsx";
 import diaryService from "./services/diaryService.ts";
 import Notification from "./components/Notification.tsx";
-import axios from "axios";
+import axios, {type AxiosError} from "axios";
 
 function App() {
     const [entries, setEntries] = useState<DiaryEntry[]>([])
-    const [errors, setErrors] = useState<string[]>([]);
+    const [errors, setErrors] = useState<AxiosError[]>([]);
 
     useEffect(() => {
         const getDiaries = async () => {
