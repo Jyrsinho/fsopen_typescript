@@ -48,3 +48,7 @@ Content-Type: application/json
   "gender": "male",
   "occupation": "software engineer"
 }
+
+###
+#@name getPatient
+GET {{baseUrl}}/patients/d2773598-f723-11e9-8f0b-362b9e155667

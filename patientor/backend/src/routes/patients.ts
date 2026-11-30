@@ -11,6 +11,14 @@ router.get('/', (_req, res) => {
     res.send(  data );
 } );
 
+router.get('/:id', (req: Request, res: Response) => {
+    const patient = patientService.getPatient(String(req.params.id));
+    if(!patient) {
+        res.status(404).send({error: "No patient found"});
+    }
+    res.send( patient );
+});
+
 router.post('/', newPatientParser,  (req : Request<unknown, unknown, NewPatient>, res: Response) => {
     const addedPatient : NewPatient = patientService.addPatient(req.body);
     res.json(addedPatient);

@@ -1,5 +1,11 @@
 import {z} from 'zod';
 
+
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface Entry {
+
+}
+
 export interface Diagnosis {
     code: string;
     name: string;
@@ -14,7 +20,7 @@ export const Gender = {
 
 export type Gender = typeof Gender[keyof typeof Gender];
 
-export type NonSensitivePatient = Omit<Patient, 'ssn'>;
+export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
 export const NewPatientSchema = z.object({
     gender: z.enum(Gender),
@@ -28,4 +34,5 @@ export type NewPatient = z.infer<typeof NewPatientSchema>;
 
 export interface Patient extends NewPatient {
     id: string;
+    entries: Entry[];
 }
