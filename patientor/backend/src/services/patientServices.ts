@@ -2,17 +2,18 @@ import patientData from './../../data/patients.ts';
 import type {NewPatient, NonSensitivePatient, Patient} from "../types.ts";
 import {v4 as uuid} from 'uuid';
 
-const getNonSensitivePatients = ():NonSensitivePatient[] => {
-    return patientData.map( ({id, name, gender, occupation, dateOfBirth}) => ({
-            id,
-            name,
-                gender,
-                occupation,
-                dateOfBirth
+const getNonSensitivePatients = (): NonSensitivePatient[] => {
+    return patientData.map(({id, name, gender, occupation, dateOfBirth, entries}) => ({
+        id,
+        name,
+        gender,
+        occupation,
+        dateOfBirth,
+        entries
     }));
 };
 
-const getAllPatients = ():Patient[] => {
+const getAllPatients = (): Patient[] => {
     return patientData;
 };
 
@@ -24,7 +25,7 @@ const addPatient = (newPatient: NewPatient): Patient => {
     const id = uuid();
     const addedPatient = {
         ...newPatient,
-        entries:[],
+        entries: [],
         id
     };
     patientData.push(addedPatient);
