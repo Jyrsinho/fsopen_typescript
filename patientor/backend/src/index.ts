@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import diagnosisRouter from './routes/diagnosis.ts';
+import diagnosisRouter from './routes/diagnoses.ts';
 import patientRouter from './routes/patients.ts';
 const app = express();
 
