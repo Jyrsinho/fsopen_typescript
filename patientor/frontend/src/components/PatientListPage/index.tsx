@@ -9,6 +9,7 @@ import HealthRatingBar from "../HealthRatingBar";
 
 import patientService from "../../services/patients";
 import * as React from "react";
+import {useNavigate} from "react-router-dom";
 
 interface Props {
   patients : Patient[]
@@ -19,6 +20,7 @@ const PatientListPage = ({ patients, setPatients } : Props ) => {
 
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [error, setError] = useState<string>();
+  const navigate = useNavigate();
 
   const openModal = (): void => setModalOpen(true);
 
@@ -48,6 +50,10 @@ const PatientListPage = ({ patients, setPatients } : Props ) => {
     }
   };
 
+  const navigateToPatientPage = (patientID: string) => {
+      navigate(`/patients/${patientID}`);
+  };
+
   return (
     <div className="App">
       <Box>
@@ -67,7 +73,7 @@ const PatientListPage = ({ patients, setPatients } : Props ) => {
         <TableBody>
           {Object.values(patients).map((patient: Patient) => (
             <TableRow key={patient.id}>
-              <TableCell>{patient.name}</TableCell>
+              <TableCell onClick={() => navigateToPatientPage(patient.id) }>{patient.name}</TableCell>
               <TableCell>{patient.gender}</TableCell>
               <TableCell>{patient.occupation}</TableCell>
               <TableCell>
