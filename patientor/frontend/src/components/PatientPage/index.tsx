@@ -1,8 +1,11 @@
-import {Diagnosis, Patient} from "../../types.ts";
+import {Diagnosis, Entry, Patient,} from "../../types.ts";
 import {Typography} from "@mui/material";
 import MaleIcon from '@mui/icons-material/Male';
 import FemaleIcon from '@mui/icons-material/Female';
-
+import {HealthCheckEntryInfo} from "./HealthCheckEntryInfo.tsx";
+import {HospitalCheckEntryInfo} from "./HospitalCheckEntryInfo.tsx";
+import {OccupationalHealthcareEntryInfo} from "./OccupationalHealthcareEntryInfo.tsx";
+import {assertNever} from "../../utils.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
@@ -10,14 +13,22 @@ interface PatientPageProps {
 }
 
 const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
+    // TODO haetaan täällä kaikki diagnoosien selitykset ja muokataan ne patient olioon
+    console.log(diagnoses);
 
-    const findDiagnosisCodeDescription= (code: string): string  => {
-        const diagnosis = diagnoses.find((diag) => diag.code === code);
-        if (!diagnosis ) {
-            return 'unknow name';
-        }
-        return diagnosis?.name;
-    };
+
+        const entryDetails = (entry: Entry) => {
+            switch (entry.type) {
+                case "HealthCheck":
+                    return <HealthCheckEntryInfo entry={entry}/>;
+                case "Hospital":
+                    return <HospitalCheckEntryInfo entry={entry}/>;
+                case "OccupationalHealthcare":
+                    return <OccupationalHealthcareEntryInfo entry={entry}/>;
+                default:
+                    return assertNever(entry);
+            }
+        };
 
         if (!patient) {
             return null;
@@ -33,16 +44,7 @@ const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
                 <h3>entries:</h3>
-                {entries.map((entry) => (
-                    <div key={entry.id}>
-                        <p>{entry.date}: {entry.description}</p>
-                        {entry.diagnosisCodes?.map((diagnosisCode) => (
-                            <ul key={diagnosisCode}>
-                                <li>{diagnosisCode} {findDiagnosisCodeDescription(diagnosisCode)}</li>
-                            </ul>
-                        ))}
-                    </div>
-                ))}
+                {entries.map((entry) => (entryDetails(entry)))}
             </div>
         );
     }
