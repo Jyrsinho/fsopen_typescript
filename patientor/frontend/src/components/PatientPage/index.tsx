@@ -12,6 +12,8 @@ const PatientPage = ({patient}: PatientPageProps) => {
             return null;
         }
 
+        console.log('patient: ',patient);
+
         return (
             <div>
                 <Typography variant="h2" color="textSecondary">{patient.name}</Typography>

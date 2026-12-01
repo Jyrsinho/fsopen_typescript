@@ -54,9 +54,12 @@ interface HealthCheckEntry extends BaseEntry {
 }
 
 interface OccupationalHealthcareEntry extends BaseEntry {
-    type: "OccupationalHealthCare";
+    type: "OccupationalHealthcare";
     employerName: string;
-    sickLeave?: string;
+    sickLeave?: {
+        startDate: string;
+        endDate: string;
+    };
 }
 
 interface HospitalEntry extends BaseEntry {
