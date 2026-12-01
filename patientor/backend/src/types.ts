@@ -1,11 +1,5 @@
 import {z} from 'zod';
 
-
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface Entry {
-
-}
-
 export interface Diagnosis {
     code: string;
     name: string;
@@ -36,3 +30,45 @@ export interface Patient extends NewPatient {
     id: string;
     entries: Entry[];
 }
+
+const HealthCheckRating = {
+    Healthy: 0,
+    LowRisk: 1,
+    HighRisk: 2,
+    CriticalRisk: 3,
+} as const;
+
+type HealthCheckRating = typeof HealthCheckRating[keyof typeof HealthCheckRating];
+
+export interface BaseEntry {
+    id: string;
+    description: string;
+    date: string;
+    specialist: string;
+    diagnosisCodes?: Array<Diagnosis['code']>;
+}
+
+interface HealthCheckEntry extends BaseEntry {
+    type: "HealthCheck";
+    healthCheckRating: HealthCheckRating;
+}
+
+interface OccupationalHealthcareEntry extends BaseEntry {
+    type: "OccupationalHealthCare";
+    employerName: string;
+    sickLeave?: string;
+}
+
+interface HospitalEntry extends BaseEntry {
+    type: "Hospital";
+    discharge: {
+        date: string;
+        criteria: string;
+    }
+}
+
+export type Entry =
+    | HospitalEntry
+    | OccupationalHealthcareEntry
+    | HealthCheckEntry;
+
