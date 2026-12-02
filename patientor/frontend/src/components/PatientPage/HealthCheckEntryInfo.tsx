@@ -1,4 +1,4 @@
-import {HealthCheckEntry} from "../../types.ts";
+import {HealthCheckEntry, HealthCheckRating} from "../../types.ts";
 import {EntryBaseInfo} from "./EntryBaseInfo.tsx";
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import {assertNever} from "../../utils.tsx";
@@ -7,13 +7,15 @@ import MedicationIcon from '@mui/icons-material/Medication';
 
 export function HealthCheckEntryInfo({entry}: { entry: HealthCheckEntry }) {
 
-    const getHeartColor = (healtCheckRating: number) => {
+    const getHeartColor = (healtCheckRating: HealthCheckRating) => {
         switch (healtCheckRating) {
-            case 0:
+            case HealthCheckRating.Healthy:
                 return 'green';
-            case 1:
+            case HealthCheckRating.LowRisk:
+                return 'yellow';
+            case HealthCheckRating.HighRisk:
                 return 'orange';
-            case 2:
+            case HealthCheckRating.CriticalRisk:
                 return 'red';
             default:
                 assertNever(healtCheckRating);

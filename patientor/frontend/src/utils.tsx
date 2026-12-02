@@ -9,7 +9,7 @@ export const findDiagnosisCodeDescription = (code: string, diagnoses: Diagnosis[
 };
 
 export const assertNever = (value: never): never => {
-    console.log('Asserting Never')
+    console.log('Asserting Never');
     throw new Error(
         `Unhandled discriminated union member: ${JSON.stringify(value)}`
     );
