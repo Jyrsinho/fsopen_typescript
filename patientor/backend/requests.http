@@ -60,7 +60,6 @@ Content-Type: application/json
 
 {
   "date": "2026-10-20",
-  "specialist": "MD Huhtala",
   "type": "HealthCheck",
   "description": "Welcome to work - check. Nothing unusual to note.",
   "healthCheckRating": 0

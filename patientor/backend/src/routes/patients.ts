@@ -4,6 +4,7 @@ import type {NewPatient } from "../types/generalTypes.ts";
 import {newPatientParser} from "../middleware/newPatientParser.ts";
 import {errorMiddleware} from "../middleware/errorMiddleware.ts";
 import type {Entry} from "../types/entryTypes.ts";
+import {newEntryParser} from "../middleware/newEntryParser.ts";
 
 const router = express.Router();
 
@@ -25,7 +26,7 @@ router.post('/', newPatientParser,  (req : Request<unknown, unknown, NewPatient>
     res.json(addedPatient);
 });
 
-router.post('/:id/entries', (req: Request<{id: string}, unknown, Entry>, res: Response) => {
+router.post('/:id/entries', newEntryParser, (req: Request<{id: string}, unknown, Entry>, res: Response) => {
     const patientWithNewEntry = patientService.addEntry(req.body, String(req.params.id));
     if (!patientWithNewEntry) {
         res.status(404).send({error: "No patient found"});

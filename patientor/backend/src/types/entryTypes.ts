@@ -17,7 +17,7 @@ export const NewBaseEntrySchema = z.object({
 });
 
 export const NewHealthCheckEntrySchema = NewBaseEntrySchema.extend({
-    type: 'HealthCheck',
+    type: z.literal('HealthCheck'),
     healthCheckRating: z.union([
         z.literal(HealthCheckRating.Healthy),
         z.literal(HealthCheckRating.LowRisk),
@@ -27,7 +27,7 @@ export const NewHealthCheckEntrySchema = NewBaseEntrySchema.extend({
 });
 
 export const NewOccupationalHealthcareEntrySchema = NewBaseEntrySchema.extend({
-    type: 'OccupationalHealthcare',
+    type: z.literal('OccupationalHealthcare'),
     employerName: z.string(),
     sickLeave: z.optional(z.object({
         startDate: z.iso.date(),
@@ -36,12 +36,14 @@ export const NewOccupationalHealthcareEntrySchema = NewBaseEntrySchema.extend({
 });
 
 export const NewHospitalEntrySchema = NewBaseEntrySchema.extend({
-    type: 'Hospital',
+    type: z.literal('Hospital'),
     discharge: z.object({
         date: z.iso.date(),
         criteria: z.string(),
     })
 });
+
+export const NewEntrySchema = z.union([NewHospitalEntrySchema, NewOccupationalHealthcareEntrySchema, NewHealthCheckEntrySchema]);
 
 export type NewHealthCheckEntry = z.infer<typeof NewHealthCheckEntrySchema>;
 export type NewHospitalEntry = z.infer<typeof NewHospitalEntrySchema>;
@@ -59,8 +61,6 @@ interface HospitalEntry extends NewHospitalEntry{
 interface OccupationalHealthcareEntry extends NewOccupationalHealthcareEntry {
     id: string;
 }
-
-export type NewEntry = NewHealthCheckEntry | NewHospitalEntry | NewOccupationalHealthcareEntry ;
 
 export type Entry =
     | HospitalEntry

@@ -9,10 +9,3 @@ export const newPatientParser = (req: Request, _res: Response, next: NextFunctio
         next(error);
     }
 };
-
-/*
-export const newEntryParser = (req: Request, res: Response, next: NextFunction) => {
-
-}
-
- */
