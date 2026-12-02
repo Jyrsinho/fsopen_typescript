@@ -1,5 +1,5 @@
 import express from "express";
-import diagnosisServices from "../services/diagnosesServices.ts";
+import diagnosisServices from "../services/diagnosesService.ts";
 
 const router = express.Router();
 
