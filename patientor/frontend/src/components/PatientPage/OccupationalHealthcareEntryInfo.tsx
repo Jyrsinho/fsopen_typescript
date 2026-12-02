@@ -9,10 +9,7 @@ interface OccupationalHealthcareEntryInfoProps {
 export function OccupationalHealthcareEntryInfo(props: OccupationalHealthcareEntryInfoProps) {
     return (
         <EntryBaseInfo entry={props.entry}>
-            <div>
-                <p>{props.entry.date}</p>
-                <WorkIcon/>
-            </div>
+         <WorkIcon/>
             <p>{props.entry.employerName}</p>
             {props.entry.sickLeave &&
                 <>

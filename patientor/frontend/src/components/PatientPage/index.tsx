@@ -20,11 +20,11 @@ const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
         const entryDetails = (entry: Entry) => {
             switch (entry.type) {
                 case "HealthCheck":
-                    return <HealthCheckEntryInfo entry={entry}/>;
+                    return <HealthCheckEntryInfo entry={entry} key={entry.id} />;
                 case "Hospital":
-                    return <HospitalCheckEntryInfo entry={entry}/>;
+                    return <HospitalCheckEntryInfo entry={entry} key={entry.id} />;
                 case "OccupationalHealthcare":
-                    return <OccupationalHealthcareEntryInfo entry={entry}/>;
+                    return <OccupationalHealthcareEntryInfo entry={entry} key={entry.id} />;
                 default:
                     return assertNever(entry);
             }
@@ -34,12 +34,12 @@ const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
             return null;
         }
 
-        const {entries, ...patientWithoutEntries} = patient;
+        const {entries, gender, ...patientWithoutEntries} = patient;
 
         return (
             <div>
                 <Typography variant="h2" color="textSecondary">{patient.name}</Typography>
-                {patient.gender === "male" ? <MaleIcon/> : <FemaleIcon/>}
+                {gender === "male" ? <MaleIcon/> : <FemaleIcon/>}
                 {Object.entries(patientWithoutEntries).map(([key, value]) => (
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
