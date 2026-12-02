@@ -9,7 +9,7 @@ export function HospitalCheckEntryInfo({entry}: { entry: HospitalEntry }) {
             {entry.discharge &&
                 <>
                     <p>discharge date: {entry.discharge.date}</p>
-                    <p>discharge criteria{entry.discharge.criteria}</p>
+                    <p>discharge criteria: {entry.discharge.criteria}</p>
                 </>}
         </EntryBaseInfo>
     );

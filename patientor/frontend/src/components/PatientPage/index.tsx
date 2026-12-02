@@ -6,6 +6,7 @@ import {HealthCheckEntryInfo} from "./HealthCheckEntryInfo.tsx";
 import {HospitalCheckEntryInfo} from "./HospitalCheckEntryInfo.tsx";
 import {OccupationalHealthcareEntryInfo} from "./OccupationalHealthcareEntryInfo.tsx";
 import {assertNever} from "../../utils.tsx";
+import {EntryForm} from "./EntryForm.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
@@ -13,18 +14,18 @@ interface PatientPageProps {
 }
 
 const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
-    // TODO haetaan täällä kaikki diagnoosien selitykset ja muokataan ne patient olioon
-    console.log(diagnoses);
+        // TODO haetaan täällä kaikki diagnoosien selitykset ja muokataan ne patient olioon
+        console.log(diagnoses);
 
 
         const entryDetails = (entry: Entry) => {
             switch (entry.type) {
                 case "HealthCheck":
-                    return <HealthCheckEntryInfo entry={entry} key={entry.id} />;
+                    return <HealthCheckEntryInfo entry={entry} key={entry.id}/>;
                 case "Hospital":
-                    return <HospitalCheckEntryInfo entry={entry} key={entry.id} />;
+                    return <HospitalCheckEntryInfo entry={entry} key={entry.id}/>;
                 case "OccupationalHealthcare":
-                    return <OccupationalHealthcareEntryInfo entry={entry} key={entry.id} />;
+                    return <OccupationalHealthcareEntryInfo entry={entry} key={entry.id}/>;
                 default:
                     return assertNever(entry);
             }
@@ -44,6 +45,7 @@ const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
                 <h3>entries:</h3>
+                <EntryForm/>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>
         );

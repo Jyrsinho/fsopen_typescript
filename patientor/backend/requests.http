@@ -63,5 +63,6 @@ Content-Type: application/json
   "specialist": "Batman",
   "type": "HealthCheck",
   "description": "Welcome to work - check. Nothing unusual to note.",
-  "healthCheckRating": 0
+  "healthCheckRating": 0,
+  "diagnosisCodes": ["M51.2", "S03.5" ]
 }
