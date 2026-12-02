@@ -59,7 +59,6 @@ POST {{baseUrl}}/patients/d2773598-f723-11e9-8f0b-362b9e155667/entries
 Content-Type: application/json
 
 {
-  "id": "b4f4eca1-2aa7-4b14-9a28-4a4555c6c8bz",
   "date": "2026-10-20",
   "specialist": "MD Huhtala",
   "type": "HealthCheck",

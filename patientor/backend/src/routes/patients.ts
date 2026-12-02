@@ -1,8 +1,9 @@
 import express,  {type Request, type Response} from "express";
 import patientService from "../services/patientService.ts";
-import type {Entry, NewPatient } from "../types.ts";
+import type {NewPatient } from "../types/generalTypes.ts";
 import {newPatientParser} from "../middleware/newPatientParser.ts";
 import {errorMiddleware} from "../middleware/errorMiddleware.ts";
+import type {Entry} from "../types/entryTypes.ts";
 
 const router = express.Router();
 
