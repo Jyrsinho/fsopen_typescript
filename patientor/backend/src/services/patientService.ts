@@ -34,19 +34,19 @@ const addPatient = (newPatient: NewPatient): Patient => {
     return addedPatient;
 };
 
-const addEntry = (newEntry: Entry, patientID: string ): Patient| undefined => {
-    const id = uuid();
+const addEntry = (newEntry: Entry, patientID: string): Patient | undefined => {
     const patient = patientData.find((patient: Patient) => patient.id === patientID);
     if (!patient) {
         return undefined;
     }
 
-    const newEntries = patient.entries.concat(newEntry);
-    return {
-        ...patient,
-        id,
-        entries: newEntries
+    const newEntryWithID = {
+        ...newEntry,
+        id: uuid()
     };
+
+    patient.entries = patient.entries.concat(newEntryWithID);
+    return patient;
 };
 
 export default {
