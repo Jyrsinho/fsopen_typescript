@@ -43,8 +43,8 @@ const PatientPage = ({patient, diagnoses, editPatient}: PatientPageProps) => {
                 {Object.entries(patientWithoutEntries).map(([key, value]) => (
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
-                <h3>entries:</h3>
                 <EntryForm patientID={patient.id} editPatient={editPatient}/>
+                <Typography variant={'h3'}>entries:</Typography>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>
         );
