@@ -1,22 +1,21 @@
-import {useState} from "react";
-
-interface UseFieldProps {
-    type: string;
-}
+import {ChangeEvent, useState} from "react";
 
 interface UseFieldReturn {
     attributes: {
+        type: string;
         value: string;
-        onChange: (value: string) => void;
+        onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+        name: string;
+        label: string;
     },
     reset: () => void,
 }
 
-const useField = (props: UseFieldProps): UseFieldReturn => {
+const useField = ( type: string, name: string): UseFieldReturn => {
     const [value, setValue] = useState<string>("");
 
-    const onChange = (value: string) => {
-        setValue(value);
+    const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+        setValue(event.target.value);
     };
 
     const reset = () => {
@@ -25,9 +24,11 @@ const useField = (props: UseFieldProps): UseFieldReturn => {
 
     return {
         attributes: {
-                type: props.type,
+                type,
                 value,
-                onChange,
+                onChange: (e) => onChange(e),
+                name,
+                label: name
         },
         reset: reset
     };
