@@ -1,5 +1,5 @@
 import useField from "../../hooks/useField.ts";
-import {SubmitEvent, useState} from "react";
+import {SubmitEvent, useRef, useState} from "react";
 import {TextField, Stack, Button} from '@mui/material';
 import patientService from './../../services/patients.ts';
 import Notification from './../Notification.tsx';
@@ -26,6 +26,20 @@ function EntryForm(props: EntryFormProps) {
 
     const [notification, setNotification] = useState<AxiosError[] >([]);
 
+    const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const alert = (errors: AxiosError[]) => {
+        if (timeoutRef.current !== null) {
+            clearTimeout(timeoutRef.current);
+        }
+
+        setNotification(errors);
+
+        timeoutRef.current = setTimeout(() => {
+            setNotification([]);
+            timeoutRef.current = null;
+        }, 5000);
+    };
 
     const resetFields = () => {
         resetSpecialist();
@@ -34,7 +48,6 @@ function EntryForm(props: EntryFormProps) {
         resetDateField();
         resetDescription();
     };
-
 
 
     // TODO: Sä pakotat ton inputin HealthCheckRatingiksi, mitä se ei tietenkään välttämättä ole
@@ -57,7 +70,7 @@ function EntryForm(props: EntryFormProps) {
             console.log(error);
             if (axios.isAxiosError(error)) {
                 console.log('Oli Axios Error');
-                setNotification(error.response?.data.error);
+                alert(error.response?.data.error);
             }
         }
     };

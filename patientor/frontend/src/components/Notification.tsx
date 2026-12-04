@@ -4,15 +4,15 @@ interface NotificationProps {
     errors: AxiosError [];
 }
 
-const Notification = ({errors}: NotificationProps) => {
+const Notification = ({errors}: NotificationProps, ) => {
 
-    if (errors.length === 0) {
+    if (errors.length === 0  ) {
         return null;
     }
 
     return (
         <div>
-            {errors.map(((e, index) => <p style={{color: 'red'}} key={`error${index}`} >{e.message}</p> )) }
+            {errors.map(((e, index) => <p style={{color: 'red'}} key={`error${index}`}>{e.message}</p>))}
         </div>
     );
 };
