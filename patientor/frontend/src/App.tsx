@@ -4,7 +4,7 @@ import {Route, Link, Routes, useMatch} from "react-router-dom";
 import {Button, Divider, Container, Typography} from '@mui/material';
 
 import {apiBaseUrl} from "./constants";
-import {Diagnosis, Patient} from "./types";
+import {Diagnosis,  Patient} from "./types";
 
 import patientService from "./services/patients";
 import diagnosisService from "./services/diagnosis";
@@ -14,7 +14,7 @@ import PatientPage from "./components/PatientPage";
 const App = () => {
     const [patients, setPatients] = useState<Patient[]>([]);
     const [diagnoses, setDiagnoses] = useState<Diagnosis[]>([]);
-    
+
     console.log('Rendered App');
 
     useEffect(() => {
@@ -38,8 +38,16 @@ const App = () => {
     const match = useMatch('/patients/:id');
 
     const patient = match
-        ? patients.find(patient=> patient.id === match.params.id)
+        ? patients.find(patient => patient.id === match.params.id)
         : null;
+
+
+    const editPatient= (editedPatient: Patient ) => {
+        const newPatients= patients.map(patient => {
+            return patient.id === editedPatient.id ? editedPatient : patient;
+        });
+        setPatients(newPatients);
+    };
 
     return (
         <div className="App">
@@ -52,8 +60,11 @@ const App = () => {
                 </Button>
                 <Divider sx={{marginY: 2}}/>
                 <Routes>
-                    <Route path="/" element={<PatientListPage  patients={patients} setPatients={setPatients}/>}/>
-                    <Route path="/patients/:patient" element={<PatientPage diagnoses={diagnoses} patient={patient}/>}/>
+                    <Route path="/" element={<PatientListPage patients={patients} setPatients={setPatients}/>}/>
+                    <Route path="/patients/:patient"
+                           element={<PatientPage editPatient={editPatient}
+                                                 diagnoses={diagnoses}
+                                                 patient={patient}/>}/>
                 </Routes>
             </Container>
         </div>

@@ -1,5 +1,5 @@
 import axios from "axios";
-import {Patient, PatientFormValues} from "../types";
+import { EntryFormValues, Patient, PatientFormValues} from "../types";
 
 import {apiBaseUrl} from "../constants";
 
@@ -18,11 +18,16 @@ const getPatient = async (id: string) => {
 
 const create = async (object: PatientFormValues) => {
   const { data } = await axios.post<Patient>(`${apiBaseUrl}/patients`, object);
-
   return data;
 };
 
+const createEntry = async (object: EntryFormValues, patientID: string): Promise<Patient> => {
+    console.log('createEntry service - adding entry', object);
+    const {data} = await axios.post<Patient>(`${apiBaseUrl}/patients/${patientID}/entries`, object);
+    return data;
+};
+
 export default {
-  getAll, create, getPatient
+  getAll, create, getPatient, createEntry
 };
 

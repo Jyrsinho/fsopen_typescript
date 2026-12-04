@@ -6,17 +6,16 @@ import {HealthCheckEntryInfo} from "./HealthCheckEntryInfo.tsx";
 import {HospitalCheckEntryInfo} from "./HospitalCheckEntryInfo.tsx";
 import {OccupationalHealthcareEntryInfo} from "./OccupationalHealthcareEntryInfo.tsx";
 import {assertNever} from "../../utils.tsx";
-import {EntryForm} from "./EntryForm.tsx";
+import EntryForm from "./EntryForm.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
     diagnoses: Diagnosis[]
+    editPatient: (patient: Patient) => void;
 }
 
-const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
-        // TODO haetaan täällä kaikki diagnoosien selitykset ja muokataan ne patient olioon
+const PatientPage = ({patient, diagnoses, editPatient}: PatientPageProps) => {
         console.log(diagnoses);
-
 
         const entryDetails = (entry: Entry) => {
             switch (entry.type) {
@@ -45,7 +44,7 @@ const PatientPage = ({patient, diagnoses}: PatientPageProps) => {
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
                 <h3>entries:</h3>
-                <EntryForm/>
+                <EntryForm patientID={patient.id} editPatient={editPatient}/>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>
         );
