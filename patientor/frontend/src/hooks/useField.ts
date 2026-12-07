@@ -1,10 +1,11 @@
-import {ChangeEvent, useState} from "react";
+import { useState} from "react";
+import {SelectChangeEvent} from "@mui/material";
 
 interface UseFieldReturn {
     attributes: {
         type: string;
         value: string;
-        onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+        onChange: (e : SelectChangeEvent) => void;
         name: string;
         label: string;
     },
@@ -14,7 +15,7 @@ interface UseFieldReturn {
 const useField = ( type: string, name: string): UseFieldReturn => {
     const [value, setValue] = useState<string>("");
 
-    const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const onChange = (event: SelectChangeEvent) => {
         setValue(event.target.value);
     };
 
