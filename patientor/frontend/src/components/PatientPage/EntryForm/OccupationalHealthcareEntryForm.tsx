@@ -33,9 +33,9 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
             type: 'OccupationalHealthcare',
             sickLeave: {endDate: endDate.value, startDate: startDate.value},
             diagnosisCodes: [diagnosisCodes.value],
-            specialist: "",
-            employerName: "",
-            description: "",
+            specialist: specialist.value,
+            employerName: employername.value,
+            description: description.value,
             date: dateField.value
 
         });

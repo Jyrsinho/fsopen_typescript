@@ -51,7 +51,7 @@ function Index(props: EntryFormProps) {
 
     function generateEntryForm() {
         switch (selectedEntryType) {
-            case "Hospital": return <HospitalEntryForm/>;
+            case "Hospital": return <HospitalEntryForm addEntry={addEntry}/>;
             case "HealthCheck": return <HealthCheckEntryForm addEntry={addEntry}/>;
             case "OccupationalHealthcare": return <OccupationalHealthcareEntryForm addEntry={addEntry}/>;
             default: assertNever(selectedEntryType);
