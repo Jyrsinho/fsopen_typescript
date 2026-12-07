@@ -1,4 +1,4 @@
-import {TextField} from "@mui/material";
+import {Select, TextField} from "@mui/material";
 import useField from "../../../hooks/useField.ts";
 
 interface CommonEntryFieldsProps {
@@ -7,6 +7,8 @@ interface CommonEntryFieldsProps {
     specialist: ReturnType<typeof useField>;
     diagnosisCodes: ReturnType<typeof useField>;
 }
+
+//TODO haluaisin tuoda diagnoosi descriptionit tänne context apin kautta
 
 export function CommonEntryFields({
                                       date,
@@ -19,7 +21,8 @@ export function CommonEntryFields({
             <TextField {...date.attributes} />
             <TextField {...description.attributes} />
             <TextField {...specialist.attributes} />
-            <TextField {...diagnosisCodes.attributes} />
+            <TextField {...diagnosisCodes.attributes}/>
+            <Select multiple={true}></Select>
         </>
     );
 }

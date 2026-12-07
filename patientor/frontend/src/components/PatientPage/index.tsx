@@ -6,7 +6,7 @@ import {HealthCheckEntryInfo} from "./EntryInfo/HealthCheckEntryInfo.tsx";
 import {HospitalCheckEntryInfo} from "./EntryInfo/HospitalCheckEntryInfo.tsx";
 import {OccupationalHealthcareEntryInfo} from "./EntryInfo/OccupationalHealthcareEntryInfo.tsx";
 import {assertNever} from "../../utils.tsx";
-import Index from "./EntryForm";
+import EntryForm from "./EntryForm/EntryForm.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
@@ -43,7 +43,7 @@ const PatientPage = ({patient, diagnoses, editPatient}: PatientPageProps) => {
                 {Object.entries(patientWithoutEntries).map(([key, value]) => (
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
-                <Index patientID={patient.id} editPatient={editPatient}/>
+                <EntryForm patientID={patient.id} editPatient={editPatient}/>
                 <Typography variant={'h3'}>entries:</Typography>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>

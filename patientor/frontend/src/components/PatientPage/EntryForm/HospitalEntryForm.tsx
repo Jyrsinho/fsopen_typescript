@@ -1,6 +1,6 @@
 import TextField from "@mui/material/TextField";
 import useField from "../../../hooks/useField.ts";
-import {EntryFormValues} from "../../../types.ts";
+import { EntryFormValues} from "../../../types.ts";
 import {Button, Stack} from "@mui/material";
 import * as React from "react";
 import {CommonEntryFields} from "./CommonEntryFields.tsx";

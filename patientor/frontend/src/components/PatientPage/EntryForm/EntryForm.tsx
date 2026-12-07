@@ -3,7 +3,7 @@ import {InputLabel, MenuItem, Select, Typography} from '@mui/material';
 import patientService from '../../../services/patients.ts';
 import Notification from '../../Notification.tsx';
 import axios, {AxiosError} from "axios";
-import {EntryFormValues, EntryType, Patient} from "../../../types.ts";
+import {Diagnosis, EntryFormValues, EntryType, Patient} from "../../../types.ts";
 import {assertNever} from "../../../utils.tsx";
 import {HospitalEntryForm} from "./HospitalEntryForm.tsx";
 import {HealthCheckEntryForm} from "./HealthCheckEntryForm.tsx";
@@ -12,6 +12,7 @@ import {OccupationalHealthcareEntryForm} from "./OccupationalHealthcareEntryForm
 interface EntryFormProps {
     patientID: string;
     editPatient: (patient: Patient) => void;
+    diagnosis: Diagnosis[];
 }
 
 interface entryTypeOptions {
@@ -26,7 +27,7 @@ const entryTypeSelections: entryTypeOptions[] = [
 ];
 
 
-function Index(props: EntryFormProps) {
+function EntryForm(props: EntryFormProps) {
     const [selectedEntryType, setSelectedEntryType] = useState<EntryType>("Hospital");
 
     const patientID = props.patientID;
@@ -97,4 +98,4 @@ function Index(props: EntryFormProps) {
 
 }
 
-export default Index;
+export default EntryForm;
