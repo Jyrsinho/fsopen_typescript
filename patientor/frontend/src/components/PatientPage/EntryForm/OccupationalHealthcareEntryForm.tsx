@@ -2,6 +2,8 @@ import {Button, Stack, TextField} from "@mui/material";
 import useField from "../../../hooks/useField.ts";
 import { EntryFormValues } from "../../../types.ts";
 import * as React from "react";
+import {useCommonEntryFields} from "../../../hooks/useCommonEntryFields.ts";
+import {CommonEntryFields} from "./CommonEntryFields.tsx";
 
 interface EntryFormProps {
     addEntry: (newEntry : EntryFormValues) => void;
@@ -9,19 +11,13 @@ interface EntryFormProps {
 
 export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
     const addEntry = props.addEntry;
-    const {attributes: dateField, reset: dateFieldReset} = useField('text', 'date');
-    const {attributes: description, reset: descriptionReset} = useField('text', 'description');
-    const {attributes: specialist, reset: specialistReset} = useField('text', 'specialist');
-    const {attributes: diagnosisCodes, reset: diagnosisCodesReset} = useField('text', 'diagnosisCode');
+    const {date, diagnosisCodes, description, specialist, resetFields: resetCommonFields}= useCommonEntryFields();
     const {attributes: employername, reset: resetEmployername} = useField('text', 'employername');
     const {attributes: startDate, reset: startDateReset} = useField('text', 'startDate');
     const {attributes: endDate, reset: endDateReset} = useField('text', 'endDate');
 
     const resetFields = () => {
-        dateFieldReset();
-        descriptionReset();
-        specialistReset();
-        diagnosisCodesReset();
+        resetCommonFields();
         resetEmployername();
         startDateReset();
         endDateReset();
@@ -32,11 +28,11 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
         addEntry({
             type: 'OccupationalHealthcare',
             sickLeave: {endDate: endDate.value, startDate: startDate.value},
-            diagnosisCodes: [diagnosisCodes.value],
-            specialist: specialist.value,
+            diagnosisCodes: [diagnosisCodes.attributes.value],
+            specialist: specialist.attributes.value,
             employerName: employername.value,
-            description: description.value,
-            date: dateField.value
+            description: description.attributes.value,
+            date: date.attributes.value
 
         });
         resetFields();
@@ -46,10 +42,7 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
         <form onSubmit={handleSubmit}>
             <legend>New Occupational Healthcare Entry</legend>
             <Stack direction={"column"}>
-                <TextField {...dateField}/>
-                <TextField {...description}/>
-                <TextField {...specialist}/>
-                <TextField {...diagnosisCodes}/>
+                <CommonEntryFields date={date} description={description} specialist={specialist} diagnosisCodes={diagnosisCodes} />
                 <TextField {...employername}/>
                 <TextField {...startDate}/>
                 <TextField {...endDate}/>

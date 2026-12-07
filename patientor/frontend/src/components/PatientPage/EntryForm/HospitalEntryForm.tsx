@@ -3,6 +3,8 @@ import useField from "../../../hooks/useField.ts";
 import {EntryFormValues} from "../../../types.ts";
 import {Button, Stack} from "@mui/material";
 import * as React from "react";
+import {CommonEntryFields} from "./CommonEntryFields.tsx";
+import {useCommonEntryFields} from "../../../hooks/useCommonEntryFields.ts";
 
 interface EntryFormProps {
     addEntry: (newEntry: EntryFormValues) => void;
@@ -11,19 +13,13 @@ interface EntryFormProps {
 export function HospitalEntryForm(props: EntryFormProps) {
 
     const addEntry = props.addEntry;
-    const {attributes: dateField, reset: dateFieldReset} = useField('text', 'date');
-    const {attributes: description, reset: descriptionReset} = useField('text', 'description');
-    const {attributes: specialist, reset: specialistReset} = useField('text', 'specialist');
-    const {attributes: diagnosisCodes, reset: diagnosisCodesReset} = useField('text', 'diagnosisCode');
+    const {date, specialist, diagnosisCodes, resetFields: resetCommonFields, description} = useCommonEntryFields();
     const {attributes: dischargeDate, reset: dischargeDateReset} = useField('text', 'dischargedate');
     const {attributes: dischargeCriteria, reset: dischargeCriteriaReset} = useField('text', 'dischargeCriteria');
 
 
     const resetFields = () => {
-        dateFieldReset();
-        descriptionReset();
-        specialistReset();
-        diagnosisCodesReset();
+        resetCommonFields();
         dischargeDateReset();
         dischargeCriteriaReset();
     };
@@ -32,10 +28,10 @@ export function HospitalEntryForm(props: EntryFormProps) {
         e.preventDefault();
         addEntry({
             type: 'Hospital',
-            diagnosisCodes: [diagnosisCodes.value],
-            specialist: specialist.value,
-            description: description.value,
-            date: dateField.value,
+            diagnosisCodes: [diagnosisCodes.attributes.value],
+            specialist: specialist.attributes.value,
+            description: description.attributes.value,
+            date: date.attributes.value,
             discharge: {
                 criteria: dischargeCriteria.value,
                 date: dischargeDate.value
@@ -48,10 +44,7 @@ export function HospitalEntryForm(props: EntryFormProps) {
         <form onSubmit={handleSubmit}>
             <legend>New Occupational Healthcare Entry</legend>
             <Stack direction={"column"}>
-                <TextField {...dateField}/>
-                <TextField {...description}/>
-                <TextField {...specialist}/>
-                <TextField {...diagnosisCodes}/>
+                <CommonEntryFields date={date} description={description} specialist={specialist} diagnosisCodes={diagnosisCodes} />
                 <TextField {...dischargeDate}/>
                 <TextField {...dischargeCriteria} />
                 <Button type={'submit'}>add entry</Button>

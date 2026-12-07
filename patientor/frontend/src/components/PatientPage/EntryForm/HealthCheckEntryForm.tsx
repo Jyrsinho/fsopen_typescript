@@ -2,6 +2,8 @@ import {Button, Stack, TextField} from "@mui/material";
 import useField from "../../../hooks/useField.ts";
 import { EntryFormValues, HealthCheckRating} from "../../../types.ts";
 import * as React from "react";
+import {useCommonEntryFields} from "../../../hooks/useCommonEntryFields.ts";
+import {CommonEntryFields} from "./CommonEntryFields.tsx";
 
 interface HealthCheckEntryFormProps {
     addEntry: (newEntry : EntryFormValues) => void;
@@ -9,29 +11,23 @@ interface HealthCheckEntryFormProps {
 
 export function HealthCheckEntryForm(props: HealthCheckEntryFormProps) {
     const addEntry= props.addEntry;
-    const {attributes: dateField, reset: dateFieldReset} =  useField('text','date');
-    const {attributes: description, reset: descriptionReset} =  useField('text','description');
-    const {attributes: specialist, reset: specialistReset} =  useField('text','specialist');
+    const {date, description, specialist, diagnosisCodes, resetFields: resetCommonFields} = useCommonEntryFields();
     const {attributes: healthCheckRating, reset: healthCheckRatingReset} = useField('text','healthCheckRating');
-    const {attributes: diagnosisCodes, reset: diagnosisCodesReset } = useField('text','diagnosisCode');
 
     const resetFields = () => {
-        dateFieldReset();
-        descriptionReset();
-        specialistReset();
+        resetCommonFields();
         healthCheckRatingReset();
-        diagnosisCodesReset();
     };
 
     const handleSubmit = (e: React.SyntheticEvent) => {
         e.preventDefault();
         addEntry({
-            diagnosisCodes: [diagnosisCodes.value],
+            diagnosisCodes: [diagnosisCodes.attributes.value],
             healthCheckRating: Number(healthCheckRating.value)as HealthCheckRating,
             type: 'HealthCheck',
-                description: description.value,
-                date: dateField.value,
-                specialist: specialist.value
+                description: description.attributes.value,
+                date: date.attributes.value,
+                specialist: specialist.attributes.value
             }
         );
         resetFields();
@@ -41,11 +37,8 @@ export function HealthCheckEntryForm(props: HealthCheckEntryFormProps) {
         <form onSubmit={handleSubmit}>
             <legend>New HealthCheck Entry</legend>
             <Stack direction={"column"}>
-                <TextField {...dateField}/>
-                <TextField {...description}/>
-                <TextField {...specialist}/>
+                <CommonEntryFields date={date} description={description} specialist={specialist} diagnosisCodes={diagnosisCodes}/>
                 <TextField {...healthCheckRating}/>
-                <TextField {...diagnosisCodes}/>
                 <Button type={'submit'}>add entry</Button>
             </Stack>
         </form>
