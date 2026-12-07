@@ -1,11 +1,16 @@
-import { useState} from "react";
-import {SelectChangeEvent} from "@mui/material";
+import {useState} from "react";
+
+type FieldChangeEvent = {
+    target: {
+        value: string;
+    };
+};
 
 interface UseFieldReturn {
     attributes: {
         type: string;
         value: string;
-        onChange: (e : SelectChangeEvent) => void;
+        onChange: (e : FieldChangeEvent) => void;
         name: string;
         label: string;
     },
@@ -15,7 +20,7 @@ interface UseFieldReturn {
 const useField = ( type: string, name: string): UseFieldReturn => {
     const [value, setValue] = useState<string>("");
 
-    const onChange = (event: SelectChangeEvent) => {
+    const onChange = (event: FieldChangeEvent) => {
         setValue(event.target.value);
     };
 
@@ -27,7 +32,7 @@ const useField = ( type: string, name: string): UseFieldReturn => {
         attributes: {
                 type,
                 value,
-                onChange: (e) => onChange(e),
+                onChange: (e ) => onChange(e),
                 name,
                 label: name
         },
