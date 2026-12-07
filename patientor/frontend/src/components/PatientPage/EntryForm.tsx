@@ -1,10 +1,9 @@
-import useField from "../../hooks/useField.ts";
-import {SubmitEvent, useRef, useState} from "react";
-import {Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, Typography} from '@mui/material';
+import { useRef, useState} from "react";
+import {InputLabel, MenuItem, Select, Typography} from '@mui/material';
 import patientService from './../../services/patients.ts';
 import Notification from './../Notification.tsx';
 import axios, {AxiosError} from "axios";
-import {EntryType, HealthCheckRating, Patient} from "../../types.ts";
+import {EntryFormValues, EntryType, Patient} from "../../types.ts";
 import {assertNever} from "../../utils.tsx";
 import {HospitalEntryForm} from "./HospitalEntryForm.tsx";
 import {HealthCheckEntryForm} from "./HealthCheckEntryForm.tsx";
@@ -18,7 +17,7 @@ interface EntryFormProps {
 interface entryTypeOptions {
     value: EntryType;
     label: string;
-};
+}
 
 const entryTypeSelections: entryTypeOptions[] = [
     {value: "Hospital", label: "Hospital"},
@@ -32,12 +31,6 @@ function EntryForm(props: EntryFormProps) {
 
     const patientID = props.patientID;
     const editPatient = props.editPatient;
-
-    const {attributes: dateField, reset: resetDateField} = useField('text', 'dateField',);
-    const {attributes: description, reset: resetDescription} = useField('text', 'description');
-    const {attributes: specialist, reset: resetSpecialist} = useField('text', 'specialist');
-    const {attributes: healthCheckRating, reset: resetHealthCheckRating} = useField('text', 'health check rating');
-    const {attributes: diagnosisCodes, reset: resetDiagnosisCodes} = useField('text', 'diagnosis codes');
 
     const [notification, setNotification] = useState<AxiosError[]>([]);
 
@@ -56,40 +49,20 @@ function EntryForm(props: EntryFormProps) {
         }, 5000);
     };
 
-    const resetFields = () => {
-        resetSpecialist();
-        resetDiagnosisCodes();
-        resetHealthCheckRating();
-        resetDateField();
-        resetDescription();
-    };
-
     function generateEntryForm() {
         switch (selectedEntryType) {
             case "Hospital": return <HospitalEntryForm/>;
-            case "HealthCheck": return <HealthCheckEntryForm/>;
+            case "HealthCheck": return <HealthCheckEntryForm addEntry={addEntry}/>;
             case "OccupationalHealthcare": return <OccupationalHealthcareEntryForm/>;
             default: assertNever(selectedEntryType);
         }
     }
 
-
-    // TODO: Sä pakotat ton inputin HealthCheckRatingiksi, mitä se ei tietenkään välttämättä ole
-    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
+    const addEntry = async (newEntry: EntryFormValues) => {
         try {
-            const editedPatient: Patient = await patientService.createEntry({
-                date: dateField.value,
-                description: description.value,
-                diagnosisCodes: [diagnosisCodes.value],
-                specialist: specialist.value,
-                type: 'HealthCheck',
-                healthCheckRating: Number(healthCheckRating.value) as HealthCheckRating,
-            }, patientID);
+            const editedPatient: Patient = await patientService.createEntry(newEntry, patientID);
             editPatient(editedPatient);
             console.log(`succesfully added new Entry to patient ${editedPatient.name}`);
-            resetFields();
         } catch (error) {
             console.log(error);
             if (axios.isAxiosError(error)) {
@@ -103,9 +76,7 @@ function EntryForm(props: EntryFormProps) {
     return (
         <>
             <Typography variant={'h4'} margin={1}>new entry: </Typography>
-            <form onSubmit={handleSubmit}>
                 <Notification errors={notification}/>
-                <FormControl fullWidth>
                     <InputLabel id="entryType-select-label">Entry type</InputLabel>
                     <Select
                         labelId="entryType-select-label"
@@ -120,9 +91,7 @@ function EntryForm(props: EntryFormProps) {
                             );
                         })}
                     </Select>
-                </FormControl>
                 {generateEntryForm()}
-            </form>
         </>
     );
 
