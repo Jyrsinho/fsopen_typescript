@@ -1,4 +1,4 @@
-import {useState, useEffect} from "react";
+import {useState, useEffect, useContext} from "react";
 import axios from "axios";
 import {Route, Link, Routes, useMatch} from "react-router-dom";
 import {Button, Divider, Container, Typography} from '@mui/material';
@@ -13,7 +13,7 @@ import PatientPage from "./components/PatientPage";
 
 const App = () => {
     const [patients, setPatients] = useState<Patient[]>([]);
-    const [diagnoses, setDiagnoses] = useState<Diagnosis[]>([]);
+    const {diagnoses, setDiagnoses} = useContext<Diagnosis>();
 
     console.log('Rendered App');
 
