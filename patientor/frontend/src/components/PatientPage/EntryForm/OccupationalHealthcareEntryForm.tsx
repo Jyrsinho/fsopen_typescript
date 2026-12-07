@@ -14,6 +14,8 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
     const {attributes: specialist, reset: specialistReset} = useField('text', 'specialist');
     const {attributes: diagnosisCodes, reset: diagnosisCodesReset} = useField('text', 'diagnosisCode');
     const {attributes: employername, reset: resetEmployername} = useField('text', 'employername');
+    const {attributes: startDate, reset: startDateReset} = useField('text', 'startDate');
+    const {attributes: endDate, reset: endDateReset} = useField('text', 'endDate');
 
     const resetFields = () => {
         dateFieldReset();
@@ -21,12 +23,15 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
         specialistReset();
         diagnosisCodesReset();
         resetEmployername();
+        startDateReset();
+        endDateReset();
     };
 
     const handleSubmit = (e: React.SyntheticEvent) => {
         e.preventDefault();
         addEntry({
-            sickLeave: {endDate: "", startDate: ""},
+            type: 'OccupationalHealthcare',
+            sickLeave: {endDate: endDate.value, startDate: startDate.value},
             diagnosisCodes: [diagnosisCodes.value],
             specialist: "",
             employerName: "",
@@ -44,9 +49,10 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
                 <TextField {...dateField}/>
                 <TextField {...description}/>
                 <TextField {...specialist}/>
-                <TextField {...healthCheckRating}/>
                 <TextField {...diagnosisCodes}/>
                 <TextField {...employername}/>
+                <TextField {...startDate}/>
+                <TextField {...endDate}/>
                 <Button type={'submit'}>add entry</Button>
             </Stack>
         </form>

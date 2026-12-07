@@ -21,7 +21,6 @@ export function HealthCheckEntryForm(props: HealthCheckEntryFormProps) {
         specialistReset();
         healthCheckRatingReset();
         diagnosisCodesReset();
-        employerReset();
     };
 
     const handleSubmit = (e: React.SyntheticEvent) => {
