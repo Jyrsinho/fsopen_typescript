@@ -1,4 +1,4 @@
-import {Entry} from "../../types.ts";
+import {Entry} from "../../../types.ts";
 
 interface EntryBaseInfoProps extends React.PropsWithChildren {
     entry: Entry;

@@ -1,4 +1,4 @@
-import {HospitalEntry} from "../../types.ts";
+import {HospitalEntry} from "../../../types.ts";
 import {EntryBaseInfo} from "./EntryBaseInfo.tsx";
 import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 

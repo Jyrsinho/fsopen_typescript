@@ -2,11 +2,11 @@ import {Diagnosis, Entry, Patient,} from "../../types.ts";
 import {Typography} from "@mui/material";
 import MaleIcon from '@mui/icons-material/Male';
 import FemaleIcon from '@mui/icons-material/Female';
-import {HealthCheckEntryInfo} from "./HealthCheckEntryInfo.tsx";
-import {HospitalCheckEntryInfo} from "./HospitalCheckEntryInfo.tsx";
-import {OccupationalHealthcareEntryInfo} from "./OccupationalHealthcareEntryInfo.tsx";
+import {HealthCheckEntryInfo} from "./EntryInfo/HealthCheckEntryInfo.tsx";
+import {HospitalCheckEntryInfo} from "./EntryInfo/HospitalCheckEntryInfo.tsx";
+import {OccupationalHealthcareEntryInfo} from "./EntryInfo/OccupationalHealthcareEntryInfo.tsx";
 import {assertNever} from "../../utils.tsx";
-import EntryForm from "./EntryForm.tsx";
+import Index from "./EntryForm";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
@@ -43,7 +43,7 @@ const PatientPage = ({patient, diagnoses, editPatient}: PatientPageProps) => {
                 {Object.entries(patientWithoutEntries).map(([key, value]) => (
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
-                <EntryForm patientID={patient.id} editPatient={editPatient}/>
+                <Index patientID={patient.id} editPatient={editPatient}/>
                 <Typography variant={'h3'}>entries:</Typography>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>

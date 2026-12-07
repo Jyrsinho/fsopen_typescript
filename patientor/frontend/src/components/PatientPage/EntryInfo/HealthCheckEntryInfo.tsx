@@ -1,7 +1,7 @@
-import {HealthCheckEntry, HealthCheckRating} from "../../types.ts";
+import {HealthCheckEntry, HealthCheckRating} from "../../../types.ts";
 import {EntryBaseInfo} from "./EntryBaseInfo.tsx";
 import FavoriteIcon from '@mui/icons-material/Favorite';
-import {assertNever} from "../../utils.tsx";
+import {assertNever} from "../../../utils.tsx";
 import MedicationIcon from '@mui/icons-material/Medication';
 
 

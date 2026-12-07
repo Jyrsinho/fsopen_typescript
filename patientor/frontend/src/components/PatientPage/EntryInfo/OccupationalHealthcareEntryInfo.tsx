@@ -1,4 +1,4 @@
-import {OccupationalHealthcareEntry} from "../../types.ts";
+import {OccupationalHealthcareEntry} from "../../../types.ts";
 import WorkIcon from '@mui/icons-material/Work';
 import {EntryBaseInfo} from "./EntryBaseInfo.tsx";
 

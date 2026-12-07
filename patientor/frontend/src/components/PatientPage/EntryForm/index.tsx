@@ -1,10 +1,10 @@
 import { useRef, useState} from "react";
 import {InputLabel, MenuItem, Select, Typography} from '@mui/material';
-import patientService from './../../services/patients.ts';
-import Notification from './../Notification.tsx';
+import patientService from '../../../services/patients.ts';
+import Notification from '../../Notification.tsx';
 import axios, {AxiosError} from "axios";
-import {EntryFormValues, EntryType, Patient} from "../../types.ts";
-import {assertNever} from "../../utils.tsx";
+import {EntryFormValues, EntryType, Patient} from "../../../types.ts";
+import {assertNever} from "../../../utils.tsx";
 import {HospitalEntryForm} from "./HospitalEntryForm.tsx";
 import {HealthCheckEntryForm} from "./HealthCheckEntryForm.tsx";
 import {OccupationalHealthcareEntryForm} from "./OccupationalHealthcareEntryForm.tsx";
@@ -26,7 +26,7 @@ const entryTypeSelections: entryTypeOptions[] = [
 ];
 
 
-function EntryForm(props: EntryFormProps) {
+function Index(props: EntryFormProps) {
     const [selectedEntryType, setSelectedEntryType] = useState<EntryType>("Hospital");
 
     const patientID = props.patientID;
@@ -53,7 +53,7 @@ function EntryForm(props: EntryFormProps) {
         switch (selectedEntryType) {
             case "Hospital": return <HospitalEntryForm/>;
             case "HealthCheck": return <HealthCheckEntryForm addEntry={addEntry}/>;
-            case "OccupationalHealthcare": return <OccupationalHealthcareEntryForm/>;
+            case "OccupationalHealthcare": return <OccupationalHealthcareEntryForm addEntry={addEntry}/>;
             default: assertNever(selectedEntryType);
         }
     }
@@ -97,4 +97,4 @@ function EntryForm(props: EntryFormProps) {
 
 }
 
-export default EntryForm;
+export default Index;

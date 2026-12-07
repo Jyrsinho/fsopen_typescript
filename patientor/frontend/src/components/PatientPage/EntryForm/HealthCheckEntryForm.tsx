@@ -1,6 +1,6 @@
 import {Button, Stack, TextField} from "@mui/material";
-import useField from "../../hooks/useField.ts";
-import { EntryFormValues, HealthCheckRating} from "../../types.ts";
+import useField from "../../../hooks/useField.ts";
+import { EntryFormValues, HealthCheckRating} from "../../../types.ts";
 import * as React from "react";
 
 interface HealthCheckEntryFormProps {
@@ -21,13 +21,15 @@ export function HealthCheckEntryForm(props: HealthCheckEntryFormProps) {
         specialistReset();
         healthCheckRatingReset();
         diagnosisCodesReset();
+        employerReset();
     };
 
     const handleSubmit = (e: React.SyntheticEvent) => {
         e.preventDefault();
         addEntry({
-                healthCheckRating: Number(healthCheckRating.value) as HealthCheckRating,
-                type: 'HealthCheck',
+            diagnosisCodes: [diagnosisCodes.value],
+            healthCheckRating: Number(healthCheckRating.value)as HealthCheckRating,
+            type: 'HealthCheck',
                 description: description.value,
                 date: dateField.value,
                 specialist: specialist.value
