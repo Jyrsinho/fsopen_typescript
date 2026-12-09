@@ -10,7 +10,7 @@ interface UseFieldReturn {
     attributes: {
         type: string;
         value: string;
-        onChange: (e : FieldChangeEvent) => void;
+        onChange: (e : FieldChangeEvent ) => void;
         name: string;
         label: string;
     },

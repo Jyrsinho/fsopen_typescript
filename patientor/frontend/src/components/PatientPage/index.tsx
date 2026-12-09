@@ -1,4 +1,4 @@
-import {Diagnosis, Entry, Patient,} from "../../types.ts";
+import { Entry, Patient,} from "../../types.ts";
 import {Typography} from "@mui/material";
 import MaleIcon from '@mui/icons-material/Male';
 import FemaleIcon from '@mui/icons-material/Female';
@@ -10,12 +10,10 @@ import EntryForm from "./EntryForm/EntryForm.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
-    diagnoses: Diagnosis[]
     editPatient: (patient: Patient) => void;
 }
 
-const PatientPage = ({patient, diagnoses, editPatient}: PatientPageProps) => {
-        console.log(diagnoses);
+const PatientPage = ({patient,  editPatient}: PatientPageProps) => {
 
         const entryDetails = (entry: Entry) => {
             switch (entry.type) {

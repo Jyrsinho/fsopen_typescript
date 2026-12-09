@@ -82,7 +82,6 @@ function EntryForm(props: EntryFormProps) {
                         labelId="entryType-select-label"
                         id="entryType-select"
                         value={selectedEntryType}
-                        label="Age"
                         onChange={(e) => setSelectedEntryType(e.target.value) }
                     >
                         {entryTypeSelections.map(selection => {

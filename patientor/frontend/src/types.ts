@@ -4,6 +4,8 @@ export interface Diagnosis {
   latin?: string;
 }
 
+export type DiagnosisCode = Diagnosis['code'];
+
 export enum Gender {
   Male = "male",
   Female = "female",

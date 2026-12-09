@@ -13,7 +13,7 @@ interface EntryFormProps {
 export function HospitalEntryForm(props: EntryFormProps) {
 
     const addEntry = props.addEntry;
-    const {date, specialist, diagnosisCodes, resetFields: resetCommonFields, description} = useCommonEntryFields();
+    const {date, specialist, selectedDiagnosisCodes, updateDiagnosisCodes , resetFields: resetCommonFields, description} = useCommonEntryFields();
     const {attributes: dischargeDate, reset: dischargeDateReset} = useField('text', 'dischargedate');
     const {attributes: dischargeCriteria, reset: dischargeCriteriaReset} = useField('text', 'dischargeCriteria');
 
@@ -28,7 +28,7 @@ export function HospitalEntryForm(props: EntryFormProps) {
         e.preventDefault();
         addEntry({
             type: 'Hospital',
-            diagnosisCodes: [diagnosisCodes.attributes.value],
+            diagnosisCodes: selectedDiagnosisCodes,
             specialist: specialist.attributes.value,
             description: description.attributes.value,
             date: date.attributes.value,
@@ -44,7 +44,7 @@ export function HospitalEntryForm(props: EntryFormProps) {
         <form onSubmit={handleSubmit}>
             <legend>New Occupational Healthcare Entry</legend>
             <Stack direction={"column"}>
-                <CommonEntryFields date={date} description={description} specialist={specialist} diagnosisCodes={diagnosisCodes} />
+                <CommonEntryFields date={date} description={description} specialist={specialist} selectedDiagnosisCodes={selectedDiagnosisCodes} updateDiagnosisCodes={updateDiagnosisCodes} />
                 <TextField {...dischargeDate}/>
                 <TextField {...dischargeCriteria} />
                 <Button type={'submit'}>add entry</Button>

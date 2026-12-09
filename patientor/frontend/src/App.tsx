@@ -1,19 +1,17 @@
-import {useState, useEffect, useContext} from "react";
+import {useState, useEffect} from "react";
 import axios from "axios";
 import {Route, Link, Routes, useMatch} from "react-router-dom";
 import {Button, Divider, Container, Typography} from '@mui/material';
 
 import {apiBaseUrl} from "./constants";
-import {Diagnosis,  Patient} from "./types";
+import { Patient} from "./types";
 
 import patientService from "./services/patients";
-import diagnosisService from "./services/diagnosis";
 import PatientListPage from "./components/PatientListPage";
 import PatientPage from "./components/PatientPage";
 
 const App = () => {
     const [patients, setPatients] = useState<Patient[]>([]);
-    const {diagnoses, setDiagnoses} = useContext<Diagnosis>();
 
     console.log('Rendered App');
 
@@ -25,14 +23,6 @@ const App = () => {
             setPatients(patients);
         };
         void fetchPatientList();
-    }, []);
-
-    useEffect(() => {
-        const fetchDiagnosis = async () => {
-            const diagnosis: Diagnosis[] = await diagnosisService.getAll();
-            setDiagnoses(diagnosis);
-        };
-        void fetchDiagnosis();
     }, []);
 
     const match = useMatch('/patients/:id');
@@ -63,7 +53,6 @@ const App = () => {
                     <Route path="/" element={<PatientListPage patients={patients} setPatients={setPatients}/>}/>
                     <Route path="/patients/:patient"
                            element={<PatientPage editPatient={editPatient}
-                                                 diagnoses={diagnoses}
                                                  patient={patient}/>}/>
                 </Routes>
             </Container>
