@@ -6,13 +6,13 @@ function isString(value: unknown): value is string {
     return typeof value === "string" ;
 }
 
-function isDiagnosisCodes(value: unknown): value is string[] {
+function isStringArray(value: unknown): value is string[] {
     return Array.isArray(value) &&
         value.every(isString);
 }
 
 function parseDiagnosisCodes(value: unknown) {
-    if (!value || !isDiagnosisCodes) {
+    if (!value || !isStringArray(value)) {
         throw new Error('Invalid diagnosis codes');
     }
     return value;
