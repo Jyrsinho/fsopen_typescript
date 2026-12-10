@@ -13,6 +13,11 @@ router.get('/', (_req, res) => {
     res.send(  data );
 } );
 
+router.get('/all', (_req, res) => {
+    const data = patientService.getAllPatients();
+    res.send(  data );
+});
+
 router.get('/:id', (req: Request, res: Response) => {
     const patient = patientService.getPatient(String(req.params.id));
     if(!patient) {

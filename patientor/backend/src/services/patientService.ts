@@ -4,13 +4,13 @@ import {v4 as uuid} from 'uuid';
 import type {Entry} from "../types/entryTypes.ts";
 
 const getNonSensitivePatients = (): NonSensitivePatient[] => {
-    return patientData.map(({id, name, gender, occupation, dateOfBirth, entries}) => ({
+    return patientData.map(({id, name, gender, occupation, dateOfBirth, entries }) => ({
         id,
         name,
         gender,
         occupation,
         dateOfBirth,
-        entries
+        entries,
     }));
 };
 

@@ -5,10 +5,18 @@ import {apiBaseUrl} from "../constants";
 
 const getAll = async () => {
   const { data } = await axios.get<Patient[]>(
-    `${apiBaseUrl}/patients`
+    `${apiBaseUrl}/patients/all`
   );
 
   return data;
+};
+
+const getNonsensitivePatients = async () => {
+    const {data} = await axios.get<Patient[]>(
+        `${apiBaseUrl}/patients`,
+    );
+
+    return data;
 };
 
 const getPatient = async (id: string) => {
@@ -28,6 +36,6 @@ const createEntry = async (object: EntryFormValues, patientID: string): Promise<
 };
 
 export default {
-  getAll, create, getPatient, createEntry
+  getAll, create, getPatient, createEntry, getNonsensitivePatients
 };
 
