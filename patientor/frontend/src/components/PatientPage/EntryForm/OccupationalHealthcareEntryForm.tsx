@@ -11,7 +11,7 @@ interface EntryFormProps {
 
 export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
     const addEntry = props.addEntry;
-    const {date, diagnosisCodes, description, specialist, resetFields: resetCommonFields}= useCommonEntryFields();
+    const {date, selectedDiagnosisCodes, updateDiagnosisCodes, description, specialist, resetFields: resetCommonFields}= useCommonEntryFields();
     const {attributes: employername, reset: resetEmployername} = useField('text', 'employername');
     const {attributes: startDate, reset: startDateReset} = useField('text', 'startDate');
     const {attributes: endDate, reset: endDateReset} = useField('text', 'endDate');
@@ -28,7 +28,7 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
         addEntry({
             type: 'OccupationalHealthcare',
             sickLeave: {endDate: endDate.value, startDate: startDate.value},
-            diagnosisCodes: [diagnosisCodes.attributes.value],
+            diagnosisCodes: selectedDiagnosisCodes,
             specialist: specialist.attributes.value,
             employerName: employername.value,
             description: description.attributes.value,
@@ -42,7 +42,11 @@ export function OccupationalHealthcareEntryForm(props: EntryFormProps) {
         <form onSubmit={handleSubmit}>
             <legend>New Occupational Healthcare Entry</legend>
             <Stack direction={"column"}>
-                <CommonEntryFields date={date} description={description} specialist={specialist} diagnosisCodes={diagnosisCodes} />
+                <CommonEntryFields date={date}
+                                   description={description}
+                                   specialist={specialist}
+                                   selectedDiagnosisCodes={selectedDiagnosisCodes}
+                                   updateDiagnosisCodes={updateDiagnosisCodes} />
                 <TextField {...employername}/>
                 <TextField {...startDate}/>
                 <TextField {...endDate}/>
