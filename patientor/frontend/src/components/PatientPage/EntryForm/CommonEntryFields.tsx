@@ -9,7 +9,7 @@ interface CommonEntryFieldsProps {
     date: ReturnType<typeof useField>;
     description: ReturnType<typeof useField>;
     specialist: ReturnType<typeof useField>;
-    updateDiagnosisCodes: (e: SelectChangeEvent<unknown> ) => void;
+    updateDiagnosisCodes: (e: SelectChangeEvent<string[]> ) => void;
     selectedDiagnosisCodes: string[];
 }
 
@@ -37,7 +37,7 @@ export function CommonEntryFields({
             <TextField {...description.attributes} />
             <TextField {...specialist.attributes} />
             <InputLabel id="diagnosisCodes-select-label">diagnosis codes</InputLabel>
-            <Select multiple={true}
+            <Select<string[]> multiple={true}
                     labelId="diagnosisCodes-select-label"
                     id="diagnosisCodes-select"
                     onChange={(e) => updateDiagnosisCodes(e)}

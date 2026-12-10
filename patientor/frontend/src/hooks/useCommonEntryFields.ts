@@ -31,7 +31,7 @@ export function useCommonEntryFields() {
         setSelectedDiagnosisCodes([]);
     };
 
-    const updateDiagnosisCodes = (e: SelectChangeEvent) => {
+    const updateDiagnosisCodes = (e: SelectChangeEvent<string[]>) => {
         const diagnosisCodes: string[] = parseDiagnosisCodes(e.target.value);
         setSelectedDiagnosisCodes(diagnosisCodes );
     };
