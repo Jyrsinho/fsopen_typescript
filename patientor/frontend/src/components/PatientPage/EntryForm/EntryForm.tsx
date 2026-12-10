@@ -27,7 +27,7 @@ const entryTypeSelections: entryTypeOptions[] = [
 
 
 function EntryForm(props: EntryFormProps) {
-    const [selectedEntryType, setSelectedEntryType] = useState<EntryType>("Hospital");
+    const [selectedEntryType, setSelectedEntryType] = useState<EntryType>("HealthCheck");
 
     const patientID = props.patientID;
     const editPatient = props.editPatient;

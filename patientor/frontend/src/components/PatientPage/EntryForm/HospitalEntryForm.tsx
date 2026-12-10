@@ -14,7 +14,7 @@ export function HospitalEntryForm(props: EntryFormProps) {
 
     const addEntry = props.addEntry;
     const {date, specialist, selectedDiagnosisCodes, updateDiagnosisCodes , resetFields: resetCommonFields, description} = useCommonEntryFields();
-    const {attributes: dischargeDate, reset: dischargeDateReset} = useField('text', 'dischargedate');
+    const {attributes: dischargeDate, reset: dischargeDateReset} = useField('date', 'discharged');
     const {attributes: dischargeCriteria, reset: dischargeCriteriaReset} = useField('text', 'dischargeCriteria');
 
 

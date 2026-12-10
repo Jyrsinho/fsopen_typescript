@@ -7,6 +7,7 @@ import {HospitalCheckEntryInfo} from "./EntryInfo/HospitalCheckEntryInfo.tsx";
 import {OccupationalHealthcareEntryInfo} from "./EntryInfo/OccupationalHealthcareEntryInfo.tsx";
 import {assertNever} from "../../utils.tsx";
 import EntryForm from "./EntryForm/EntryForm.tsx";
+import Togglable from "../Togglable.tsx";
 
 interface PatientPageProps {
     patient: Patient | null | undefined;
@@ -41,7 +42,9 @@ const PatientPage = ({patient,  editPatient}: PatientPageProps) => {
                 {Object.entries(patientWithoutEntries).map(([key, value]) => (
                     <Typography key={key} variant="body2"> {key}: {value}</Typography>
                 ))}
-                <EntryForm patientID={patient.id} editPatient={editPatient}/>
+                <Togglable buttonLabel={'Add New Entry'}>
+                    <EntryForm patientID={patient.id} editPatient={editPatient}/>
+                </Togglable>
                 <Typography variant={'h3'}>entries:</Typography>
                 {entries.map((entry) => (entryDetails(entry)))}
             </div>

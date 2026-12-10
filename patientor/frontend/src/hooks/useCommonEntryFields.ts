@@ -19,9 +19,9 @@ function parseDiagnosisCodes(value: unknown) {
 }
 
 export function useCommonEntryFields() {
-    const date = useField('date', 'date');
-    const description = useField('text', 'description');
-    const specialist = useField('text', 'specialist');
+    const date = useField('date', 'Date');
+    const description = useField('text', 'Description');
+    const specialist = useField('text', 'Specialist');
     const [selectedDiagnosisCodes, setSelectedDiagnosisCodes] = useState<string[]>([]);
 
     const resetFields = () => {
