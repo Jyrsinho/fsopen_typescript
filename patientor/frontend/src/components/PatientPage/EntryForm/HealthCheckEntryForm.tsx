@@ -60,7 +60,7 @@ export function HealthCheckEntryForm(props: HealthCheckEntryFormProps) {
                     {Object.entries(HealthCheckRating).map(([key, value], index) => <MenuItem
                         value={value}>{`${index}: ${key}`}</MenuItem>)}
                 </Select>
-                <Button type={'submit'}>Add</Button>
+                <Button type={'submit'}>add entry</Button>
             </Stack>
         </form>
     );

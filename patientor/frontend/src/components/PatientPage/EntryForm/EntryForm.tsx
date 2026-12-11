@@ -27,6 +27,7 @@ const entryTypeSelections: entryTypeOptions[] = [
 
 
 function EntryForm(props: EntryFormProps) {
+    const [visible, setVisible] = useState<boolean>(false);
     const [selectedEntryType, setSelectedEntryType] = useState<EntryType>("HealthCheck");
 
     const patientID = props.patientID;
@@ -35,6 +36,10 @@ function EntryForm(props: EntryFormProps) {
     const [notification, setNotification] = useState<AxiosError[]>([]);
 
     const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const toggleVisibility = (): void => {
+        setVisible(!visible);
+    };
 
     const alert = (errors: AxiosError[]) => {
         if (timeoutRef.current !== null) {
@@ -63,6 +68,7 @@ function EntryForm(props: EntryFormProps) {
             const editedPatient: Patient = await patientService.createEntry(newEntry, patientID);
             editPatient(editedPatient);
             console.log(`succesfully added new Entry to patient ${editedPatient.name}`);
+            toggleVisibility();
         } catch (error) {
             console.log(error);
             if (axios.isAxiosError(error)) {
@@ -74,7 +80,7 @@ function EntryForm(props: EntryFormProps) {
 
 
     return (
-        <>
+        <div style={{border: "1px solid pink"}}>
             <Typography variant={'h4'} margin={1}>new entry: </Typography>
                 <Notification errors={notification}/>
                     <InputLabel id="entryType-select-label">Entry type</InputLabel>
@@ -90,8 +96,9 @@ function EntryForm(props: EntryFormProps) {
                             );
                         })}
                     </Select>
-                {generateEntryForm()}
-        </>
+                {visible && generateEntryForm()}
+            {!visible && <button onClick={() => toggleVisibility()}>add new entry</button> }
+        </div>
     );
 
 }
